@@ -44,13 +44,12 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/upload",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
-
+  "https://ai-business-intelligent-datapilot.onrender.com/upload",
+  {
+    method: "POST",
+    body: formData,
+  }
+);
       const data = await response.json();
 
       if (!response.ok) {
@@ -83,10 +82,10 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/analyze/${encodeURIComponent(
-          dataset.dataset_id
-        )}`
-      );
+  `https://ai-business-intelligent-datapilot.onrender.com/analyze/${encodeURIComponent(
+    dataset.dataset_id
+  )}`
+);
 
       const data = await response.json();
 
@@ -138,7 +137,7 @@ async function askGemini(question = chatQuestion) {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:8000/ask/${encodeURIComponent(
+      `https://ai-business-intelligent-datapilot.onrender.com/ask/${encodeURIComponent(
         dataset.dataset_id
       )}`,
       {
